@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///D:/websites%20devloper/Study%20Tracker/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Basit's Daily Tracker — CA Final Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Basit&#39;s Daily Tracker — CA Final Prep_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F4FA;
+    --surface:#FFFFFF;
+    --surface-2:#F6F7FB;
+    --surface-3:#EDEFF8;
+    --border:#E5E7F1;
+    --border-strong:#D7DAE8;
+    --primary:#4F46E5;
+    --primary-dark:#4338CA;
+    --primary-tint:#EEF0FF;
+    --text:#1C2030;
+    --muted:#6B7280;
+    --muted-2:#9AA1B2;
+    --success:#16A34A;
+    --success-tint:#EAFBF1;
+    --warning:#D97706;
+    --warning-tint:#FFF6E8;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 20px rgba(16,24,40,.05);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', -apple-system, sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  #app{
+    max-width:560px;
+    margin:0 auto;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+
+  /* ---------- Header ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--surface);
+    padding:18px 20px 14px;
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  }
+  .eyebrow{
+    font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--primary);
+    text-transform:uppercase; display:block; margin-bottom:5px;
+  }
+  .topbar h1{
+    font-weight:700; font-size:21px; margin:0; line-height:1.2; color:var(--text);
+    display:flex; align-items:center; flex-wrap:wrap; gap:9px;
+  }
+  .goal-badge{
+    font-size:10.5px; font-weight:700; letter-spacing:.04em;
+    color:var(--primary-dark); background:var(--primary-tint);
+    border-radius:999px; padding:4px 10px; white-space:nowrap;
+    text-transform:uppercase;
+  }
+  .sync-pill{
+    font-size:10.5px; font-weight:600; letter-spacing:.02em;
+    color:var(--muted); background:var(--surface-2); border:1px solid var(--border-strong);
+    border-radius:999px; padding:5px 10px; white-space:nowrap; margin-top:3px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .sync-pill .dot{width:6px; height:6px; border-radius:50%; background:var(--muted-2); display:inline-block;}
+  .sync-pill.synced .dot{background:var(--success);}
+  .sync-pill.saving .dot{background:var(--primary); animation:pulse 1s infinite;}
+  .sync-pill.loading .dot{background:var(--muted-2); animation:pulse 1s infinite;}
+  .sync-pill.error .dot{background:#DC2626;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  /* ---------- Main / Tabs ---------- */
+  main{flex:1; padding:18px 20px 100px;}
+  .tabbar{
+    position:fixed; bottom:0; left:0; right:0; z-index:30;
+    background:var(--surface); border-top:1px solid var(--border);
+    box-shadow:0 -4px 14px rgba(16,24,40,.04);
+    display:flex; max-width:560px; margin:0 auto;
+  }
+  .tab-btn{
+    flex:1; background:none; border:none; color:var(--muted);
+    font-size:12.5px; font-weight:600; letter-spacing:.01em;
+    padding:13px 4px 11px; cursor:pointer;
+    border-top:2px solid transparent; transition:color .15s, border-color .15s;
+  }
+  .tab-btn.active{color:var(--primary); border-top-color:var(--primary);}
+  .tab-btn:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--primary); outline-offset:2px;
+  }
+
+  h2.section-title{
+    font-size:16.5px; font-weight:700; margin:0 0 14px; color:var(--text);
+  }
+
+  /* ---------- Cards / Inputs (shared) ---------- */
+  .card{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius); padding:18px; margin-bottom:14px;
+    box-shadow:var(--shadow);
+  }
+  textarea, input[type=text], input[type=date]{
+    width:100%; background:var(--surface-2); color:var(--text);
+    border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+    font-family:'Inter', sans-serif; font-size:14px; resize:vertical;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea:focus, input[type=text]:focus, input[type=date]:focus{
+    border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-tint); outline:none;
+  }
+  textarea::placeholder, input::placeholder{color:var(--muted-2);}
+  label.field-label{
+    display:block; font-size:11px; font-weight:700;
+    letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-bottom:7px;
+  }
+  .field-hint{font-size:12px; color:var(--muted-2); margin-top:6px;}
+  .btn{
+    font-size:13px; font-weight:600; letter-spacing:.01em;
+    border-radius:10px; border:1px solid var(--border-strong);
+    background:var(--surface-2); color:var(--text); padding:11px 18px;
+    cursor:pointer; transition:background .15s, transform .1s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--primary); color:#fff; border-color:var(--primary); font-weight:700;}
+  .btn-primary:hover{background:var(--primary-dark);}
+  .empty-state{color:var(--muted); font-size:13.5px; text-align:center; padding:30px 10px;}
+
+  /* ---------- Today tab ---------- */
+  .new-entry .field{margin-bottom:14px;}
+  .new-entry .field:last-of-type{margin-bottom:16px;}
+  #newDate{max-width:170px;}
+  .new-entry textarea{min-height:90px;}
+  #newReview{min-height:90px;}
+
+  .status-row{display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;}
+  .badge{
+    font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    border-radius:999px; padding:4px 10px; white-space:nowrap;
+  }
+  .badge-success{background:var(--success-tint); color:var(--success);}
+  .badge-warning{background:var(--warning-tint); color:var(--warning);}
+  .save-caption{font-size:12px; color:var(--muted-2); margin-top:10px; line-height:1.5;}
+
+  /* ---------- Note card ---------- */
+  .note-card{
+    background:linear-gradient(135deg, var(--primary-tint), #FAFAFF);
+    border:1px solid var(--border); border-left:4px solid var(--primary);
+    border-radius:var(--radius); padding:18px; margin-bottom:18px;
+  }
+  .note-card .note-eyebrow{
+    font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--primary-dark);
+    text-transform:uppercase; margin-bottom:10px; display:block;
+  }
+  .note-card .note-body{
+    font-size:13.5px; line-height:1.7; color:var(--text); margin:0; white-space:pre-line;
+  }
+
+  /* ---------- Dashboard ---------- */
+  .overall-card{
+    background:linear-gradient(135deg, #fff 55%, var(--primary-tint));
+    border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px; margin-bottom:18px; box-shadow:var(--shadow);
+  }
+  .overall-stats{display:flex; gap:18px; margin-top:12px;}
+  .stat-block .num{font-size:26px; font-weight:800; color:var(--primary); line-height:1;}
+  .stat-block .lbl{font-size:10.5px; font-weight:600; letter-spacing:.03em; color:var(--muted); text-transform:uppercase; margin-top:5px;}
+
+  .subj-card{cursor:pointer; transition:box-shadow .15s, transform .1s;}
+  .subj-card:hover{box-shadow:0 2px 4px rgba(16,24,40,.06), 0 12px 24px rgba(16,24,40,.08); transform:translateY(-1px);}
+  .subj-card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;}
+  .subj-name{font-weight:700; font-size:15px; color:var(--text);}
+  .subj-full{color:var(--muted); font-size:11.5px; margin-top:2px;}
+  .subj-pct{font-weight:800; font-size:14px; color:var(--primary);}
+  .bar-track{height:7px; border-radius:5px; background:var(--surface-3); overflow:hidden; margin-bottom:6px;}
+  .bar-fill{height:100%; border-radius:5px; background:var(--primary);}
+  .bar-fill.green{background:var(--success);}
+  .subj-meta-row{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:4px; font-weight:500;}
+
+  /* ---------- Subjects / chapters ---------- */
+  .chip-row{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:16px; -ms-overflow-style:none; scrollbar-width:none;}
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:none; font-size:12px; font-weight:600; letter-spacing:.01em;
+    border:1px solid var(--border-strong); border-radius:999px; padding:8px 14px;
+    background:var(--surface); color:var(--muted); cursor:pointer; white-space:nowrap;
+  }
+  .chip.active{background:var(--primary); color:#fff; border-color:var(--primary);}
+
+  .subj-header{margin-bottom:14px;}
+  .subj-header h2{margin-bottom:4px;}
+  .subj-header .subj-full-name{color:var(--muted); font-size:12.5px;}
+  .subj-progress-row{display:flex; gap:18px; margin-top:10px;}
+
+  .section-header{
+    font-size:11px; font-weight:700; letter-spacing:.08em;
+    color:var(--primary); text-transform:uppercase; margin:18px 0 8px; padding-bottom:6px;
+    border-bottom:1px solid var(--border);
+  }
+  .section-header:first-child{margin-top:0;}
+
+  .chapter-row{
+    display:flex; align-items:center; gap:12px; padding:12px 4px;
+    border-bottom:1px solid var(--border);
+  }
+  .chapter-num{
+    font-size:12px; font-weight:600; color:var(--muted-2);
+    width:22px; flex:none; text-align:right;
+  }
+  .chapter-info{flex:1; min-width:0;}
+  .chapter-name{font-size:13.5px; line-height:1.35; margin-bottom:6px; color:var(--text);}
+  .complete-toggle{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; letter-spacing:.01em; color:var(--muted); cursor:pointer; text-transform:uppercase;}
+  .complete-toggle input{accent-color:var(--primary); width:13px; height:13px; cursor:pointer;}
+  .complete-toggle.done{color:var(--success);}
+
+  .tally-group{flex:none; display:flex; flex-direction:column; align-items:center; gap:4px;}
+  .tally-label{font-size:9px; font-weight:700; letter-spacing:.08em; color:var(--muted-2);}
+  .tally-marks{position:relative; display:flex; gap:4px; height:24px; align-items:flex-end;}
+  .tally-stroke{
+    width:5px; height:22px; border-radius:2px; background:var(--surface-3);
+    border:1px solid var(--border-strong); transform:rotate(-7deg); cursor:pointer;
+    padding:0; transition:background .15s, transform .15s;
+  }
+  .tally-stroke.active{background:var(--success); border-color:var(--success);}
+  .tally-stroke:nth-child(2){transform:rotate(-2deg) translateY(-1px);}
+  .tally-stroke:nth-child(3){transform:rotate(4deg);}
+  .tally-marks.complete::after{
+    content:''; position:absolute; left:-3px; right:-3px; top:9px; height:3px;
+    background:var(--primary); transform:rotate(-22deg); border-radius:2px;
+  }
+
+  /* ---------- Setup banner ---------- */
+  .setup-banner{
+    position:fixed; inset:0; z-index:100; background:rgba(243,244,250,0.96);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+  .setup-banner[hidden]{ display:none; }
+  .setup-card{
+    max-width:440px; background:var(--surface); border:1px solid var(--border-strong);
+    border-radius:var(--radius); padding:24px; text-align:left; box-shadow:var(--shadow);
+  }
+  .setup-card h3{margin-top:0; font-size:17px; font-weight:700;}
+  .setup-card code{background:var(--surface-2); padding:1px 5px; border-radius:4px; font-family:monospace; font-size:12.5px;}
+  .setup-card ol{padding-left:20px; font-size:13.5px; line-height:1.6; color:var(--text);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">CA Final · Exam Prep Tracker</span>
+      <h1>Basit's Daily Tracker <span class="goal-badge">Nov 2028 · AIR 1</span></h1>
+    </div>
+    <div id="syncStatus" class="sync-pill synced"><span class="dot"></span><span class="txt">synced</span></div>
+  </header>
+
+  <main id="view">
+    <!-- Note from Basit to Ma'am -->
+    <div class="card note-card">
+      <span class="note-eyebrow">✉️ A note from Basit to Ma'am</span>
+      <p class="note-body">Ma'am,
+
+Please give me your honest review on my daily progress. I don't mind if you scold me or point out my mistakes — your genuine feedback will help me improve and stay consistent.
+
+If I am lagging or not putting in enough effort, please tell me clearly. I will follow every instruction you give me.
+
+— Basit</p>
+    </div>
+
+    <!-- Daily entry + review form -->
+    <div class="card new-entry">
+      <div class="field">
+        <label class="field-label">Date</label>
+        <input type="date" id="newDate" value="2026-06-20" max="2026-06-20" onchange="onDateChange(this.value)">
+        <div class="field-hint">Editing the saved entry for 20-JUN-2026.</div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Today's Work</label>
+        <textarea id="newWork" placeholder="What did you study today?">Set C 30 min reading then rest of my time spend to make this web app</textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Ma'am's Review &amp; Guidance</label>
+        <textarea id="newReview" placeholder="Read what Basit has written above, then add your rating, comments, advice or instructions here..."></textarea>
+        <div class="status-row">
+          <span class="badge badge-warning">Awaiting review</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveTodayEntry()">Save Entry</button>
+      <div class="save-caption">Both boxes save straight to your Google Sheet — open the sheet anytime for the full history.</div>
+    </div>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-tab="today">Today</button>
+    <button class="tab-btn" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" data-tab="subjects">Subjects</button>
+  </nav>
+</div>
+
+<div id="setupBanner" class="setup-banner" hidden="">
+  <div class="setup-card">
+    <h3>One step left</h3>
+    <p style="font-size:13.5px; color:var(--muted); line-height:1.55;">This tracker needs to know where its Google Sheet backend lives. Open <code>index.html</code> in a text editor, scroll into the <code>&lt;script&gt;</code> section near the top, and find the <code>SCRIPT_URL</code> constant (it's the only line that starts with <code>const SCRIPT_URL =</code>). Replace the placeholder text inside the quotes with your deployed Apps Script Web App URL — leave the quotes in place.</p>
+    <ol>
+      <li>Create a Google Sheet, open <strong>Extensions → Apps Script</strong></li>
+      <li>Paste in <code>Code.gs</code> from this project</li>
+      <li>Run <code>setupSheets</code> once (creates all tabs)</li>
+      <li>Deploy → New deployment → Web app → Execute as <strong>Me</strong>, Access <strong>Anyone</strong></li>
+      <li>Copy the Web App URL into <code>SCRIPT_URL</code> here, save, and push to GitHub</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG — Google Sheets Web App URL (unchanged — do not edit)
+   ========================================================= */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztdRWASSrraAAvV4THeHgANaEn00_-0lB8BAvx5jfl5Tg-iF_1jqnchR4SNuUzwtMPwA/exec";
+
+const SUBJECTS = ['FR', 'AFM', 'AAA & PE', 'DT', 'IDT'];
+const SUBJECT_FULL = {
+  'FR': 'Financial Reporting',
+  'AFM': 'Advanced Financial Management',
+  'AAA & PE': 'Advanced Auditing, Assurance & Professional Ethics',
+  'DT': 'Direct Tax Laws & International Taxation',
+  'IDT': 'Indirect Tax Laws'
+};
+
+const state = {
+  logs: [],
+  subjects: {},
+  activeTab: 'today',
+  activeSubject: 'FR',
+  selectedDate: todayISO(),
+  loaded: false
+};
+
+/* ---------------- Networking ---------------- */
+function setSync(status){
+  const el = document.getElementById('syncStatus');
+  el.className = 'sync-pill ' + status;
+  el.querySelector('.txt').textContent =
+    status === 'loading' ? 'loading' :
+    status === 'saving' ? 'saving' :
+    status === 'error' ? 'offline' : 'synced';
+}
+
+async function loadData(){
+  if (SCRIPT_URL.indexOf('PASTE_YOUR') === 0){
+    document.getElementById('setupBanner').hidden = false;
+    setSync('error');
+    return;
+  }
+  setSync('loading');
+  try{
+    const res = await fetch(SCRIPT_URL);
+    const data = await res.json();
+    state.logs = (data.logs || []).sort((a, b) => {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return Number(b.id) - Number(a.id);
+    });
+    state.subjects = data.subjects || {};
+    state.loaded = true;
+    setSync('synced');
+  }catch(err){
+    console.error(err);
+    setSync('error');
+  }
+  render();
+}
+
+async function postAction(payload){
+  setSync('saving');
+  try{
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    setSync('synced');
+    return data;
+  }catch(err){
+    console.error(err);
+    setSync('error');
+    return { success: false };
+  }
+}
+
+/* ---------------- Mutations ---------------- */
+function findLogByDate(date){
+  // Most recent entry wins if duplicates exist for the same date
+  return state.logs.find(l => l.date === date);
+}
+
+function onDateChange(value){
+  state.selectedDate = value || todayISO();
+  render();
+}
+
+async function saveTodayEntry(){
+  const workEl = document.getElementById('newWork');
+  const reviewEl = document.getElementById('newReview');
+  const dateEl = document.getElementById('newDate');
+  const date = dateEl.value || todayISO();
+  const work = workEl.value.trim();
+  const review = reviewEl.value.trim();
+  if (!work){ workEl.focus(); return; }
+
+  state.selectedDate = date;
+  const existing = findLogByDate(date);
+
+  if (existing){
+    existing.work = work;
+    existing.review = review;
+    render();
+    await postAction({ action: 'updateLog', id: existing.id, field: 'work', value: work });
+    await postAction({ action: 'updateLog', id: existing.id, field: 'review', value: review });
+  } else {
+    const tempId = 'tmp-' + Date.now();
+    const entry = { id: tempId, date, work, review, comment: '' };
+    state.logs.unshift(entry);
+    render();
+    const resp = await postAction({ action: 'addLog', date, work });
+    if (resp.success){ entry.id = resp.id; }
+    if (review){
+      await postAction({ action: 'updateLog', id: entry.id, field: 'review', value: review });
+    }
+  }
+  render();
+}
+
+async function toggleChapter(subject, rowId, field){
+  const rows = state.subjects[subject] || [];
+  const row = rows.find(r => r.rowId === rowId);
+  if (!row) return;
+  row[field] = !row[field];
+  render();
+  await postAction({ action: 'updateChapter', subject, rowId, field, value: row[field] });
+}
+
+/* ---------------- Helpers ---------------- */
+function todayISO(){ return new Date().toISOString().slice(0, 10); }
+function fmtDate(iso){
+  if (!iso) return '';
+  const d = new Date(iso + (iso.length <= 10 ? 'T00:00:00' : ''));
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+}
+function escapeHtml(s){
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function subjectStats(subject){
+  const rows = (state.subjects[subject] || []).filter(r => !r.header);
+  const total = rows.length;
+  const completed = rows.filter(r => r.completed).length;
+  const revDone = rows.reduce((s, r) => s + (r.rev1?1:0) + (r.rev2?1:0) + (r.rev3?1:0), 0);
+  return { total, completed, revDone, revTotal: total * 3 };
+}
+
+/* ---------------- Render: Today ---------------- */
+function renderToday(){
+  const date = state.selectedDate || todayISO();
+  const entry = findLogByDate(date);
+  const isToday = date === todayISO();
+  const hasReview = !!(entry && entry.review && entry.review.trim());
+
+  return `
+    <!-- Note from Basit to Ma'am -->
+    <div class="card note-card">
+      <span class="note-eyebrow">✉️ A note from Basit to Ma'am</span>
+      <p class="note-body">Ma'am,
+
+Please give me your honest review on my daily progress. I don't mind if you scold me or point out my mistakes — your genuine feedback will help me improve and stay consistent.
+
+If I am lagging or not putting in enough effort, please tell me clearly. I will follow every instruction you give me.
+
+— Basit</p>
+    </div>
+
+    <!-- Daily entry + review form -->
+    <div class="card new-entry">
+      <div class="field">
+        <label class="field-label">Date</label>
+        <input type="date" id="newDate" value="${date}" max="${todayISO()}" onchange="onDateChange(this.value)">
+        <div class="field-hint">${entry ? `Editing the saved entry for ${fmtDate(date)}.` : `${isToday ? 'No entry saved for today yet.' : `No entry saved for ${fmtDate(date)} yet.`}`}</div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Today's Work</label>
+        <textarea id="newWork" placeholder="What did you study today?">${escapeHtml(entry ? entry.work : '')}</textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Ma'am's Review &amp; Guidance</label>
+        <textarea id="newReview" placeholder="Read what Basit has written above, then add your rating, comments, advice or instructions here...">${escapeHtml(entry ? entry.review : '')}</textarea>
+        <div class="status-row">
+          ${hasReview ? '<span class="badge badge-success">Reviewed</span>' : '<span class="badge badge-warning">Awaiting review</span>'}
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveTodayEntry()">Save Entry</button>
+      <div class="save-caption">Both boxes save straight to your Google Sheet — open the sheet anytime for the full history.</div>
+    </div>
+  `;
+}
+
+/* ---------------- Render: Dashboard ---------------- */
+function renderDashboard(){
+  let totalCh = 0, doneCh = 0, totalRev = 0, doneRev = 0;
+  const cards = SUBJECTS.map(s => {
+    const st = subjectStats(s);
+    totalCh += st.total; doneCh += st.completed;
+    totalRev += st.revTotal; doneRev += st.revDone;
+    const pct = st.total ? Math.round((st.completed / st.total) * 100) : 0;
+    const revPct = st.revTotal ? Math.round((st.revDone / st.revTotal) * 100) : 0;
+    return `
+      <div class="card subj-card" onclick="goSubject('${s}')">
+        <div class="subj-card-top">
+          <div>
+            <div class="subj-name">${s}</div>
+            <div class="subj-full">${SUBJECT_FULL[s]}</div>
+          </div>
+          <div class="subj-pct">${pct}%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:${revPct}%"></div></div>
+        <div class="subj-meta-row">
+          <span>${st.completed}/${st.total} chapters</span>
+          <span>${st.revDone}/${st.revTotal} revisions</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const overallPct = totalCh ? Math.round((doneCh / totalCh) * 100) : 0;
+
+  return `
+    <h2 class="section-title">Overall progress</h2>
+    <div class="overall-card">
+      <div class="bar-track"><div class="bar-fill" style="width:${overallPct}%"></div></div>
+      <div class="overall-stats">
+        <div class="stat-block"><div class="num">${doneCh}/${totalCh}</div><div class="lbl">Chapters done</div></div>
+        <div class="stat-block"><div class="num">${doneRev}/${totalRev}</div><div class="lbl">Revisions done</div></div>
+        <div class="stat-block"><div class="num">${overallPct}%</div><div class="lbl">Complete</div></div>
+      </div>
+    </div>
+    <h2 class="section-title">By subject</h2>
+    ${cards}
+  `;
+}
+
+function goSubject(s){
+  state.activeSubject = s;
+  state.activeTab = 'subjects';
+  setActiveTabButton('subjects');
+  render();
+}
+
+/* ---------------- Render: Subjects ---------------- */
+function renderSubjects(){
+  const chips = SUBJECTS.map(s => `
+    <button class="chip ${s === state.activeSubject ? 'active' : ''}" onclick="selectSubject('${s}')">${s}</button>
+  `).join('');
+
+  const subject = state.activeSubject;
+  const rows = state.subjects[subject] || [];
+  const st = subjectStats(subject);
+  const pct = st.total ? Math.round((st.completed / st.total) * 100) : 0;
+
+  const rowsHtml = rows.map(r => {
+    if (r.header){
+      return `<div class="section-header">${escapeHtml(r.chapterNo)}</div>`;
+    }
+    const revAllDone = r.rev1 && r.rev2 && r.rev3;
+    return `
+      <div class="chapter-row">
+        <div class="chapter-num">${String(r.chapterNo).padStart(2,'0')}</div>
+        <div class="chapter-info">
+          <div class="chapter-name">${escapeHtml(r.name)}</div>
+          <label class="complete-toggle ${r.completed ? 'done' : ''}">
+            <input type="checkbox" ${r.completed ? 'checked' : ''}
+              onchange="toggleChapter('${subject}', ${r.rowId}, 'completed')">
+            ${r.completed ? 'Completed' : 'Mark complete'}
+          </label>
+        </div>
+        <div class="tally-group">
+          <span class="tally-label">REV</span>
+          <div class="tally-marks ${revAllDone ? 'complete' : ''}">
+            <button class="tally-stroke ${r.rev1 ? 'active' : ''}" aria-label="Revision 1" onclick="toggleChapter('${subject}', ${r.rowId}, 'rev1')"></button>
+            <button class="tally-stroke ${r.rev2 ? 'active' : ''}" aria-label="Revision 2" onclick="toggleChapter('${subject}', ${r.rowId}, 'rev2')"></button>
+            <button class="tally-stroke ${r.rev3 ? 'active' : ''}" aria-label="Revision 3" onclick="toggleChapter('${subject}', ${r.rowId}, 'rev3')"></button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="chip-row">${chips}</div>
+    <div class="subj-header">
+      <h2 class="section-title" style="margin-bottom:2px;">${subject}</h2>
+      <div class="subj-full-name">${SUBJECT_FULL[subject]}</div>
+      <div class="subj-progress-row">
+        <div class="stat-block"><div class="num" style="font-size:18px;">${st.completed}/${st.total}</div><div class="lbl">Chapters</div></div>
+        <div class="stat-block"><div class="num" style="font-size:18px;">${st.revDone}/${st.revTotal}</div><div class="lbl">Revisions</div></div>
+        <div class="stat-block"><div class="num" style="font-size:18px;">${pct}%</div><div class="lbl">Done</div></div>
+      </div>
+    </div>
+    ${rowsHtml || '<div class="empty-state">No chapters loaded — run setupSheets() in Apps Script.</div>'}
+  `;
+}
+
+function selectSubject(s){
+  state.activeSubject = s;
+  render();
+}
+
+/* ---------------- Tab control ---------------- */
+function setActiveTabButton(tab){
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.activeTab = btn.dataset.tab;
+    setActiveTabButton(state.activeTab);
+    render();
+    document.getElementById('view').scrollTo?.(0,0);
+    window.scrollTo(0,0);
+  });
+});
+
+/* ---------------- Master render ---------------- */
+function render(){
+  const view = document.getElementById('view');
+  if (!state.loaded){
+    view.innerHTML = '<div class="empty-state">Loading the tracker…</div>';
+    return;
+  }
+  if (state.activeTab === 'today') view.innerHTML = renderToday();
+  else if (state.activeTab === 'dashboard') view.innerHTML = renderDashboard();
+  else view.innerHTML = renderSubjects();
+}
+
+loadData();
+</script>
+
+
+</body></html>
