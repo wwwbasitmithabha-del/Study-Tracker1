@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Basit's Daily Tracker — CA Final Prep</title>
+
+<!-- ── PWA: Make it feel like a real app ── -->
+<meta name="theme-color" content="#1E1B4B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CA Tracker">
+<meta name="application-name" content="CA Tracker">
+<meta name="description" content="Basit's CA Final Exam Prep Tracker — AIR 1 Nov 2028">
+
+<!-- Inline SVG icon as data URI for apple touch icon (Medal / AIR 1 design) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231E1B4B'/%3E%3Cstop offset='1' stop-color='%234338CA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g4)'/%3E%3Ccircle cx='256' cy='196' r='92' fill='%23FCD34D'/%3E%3Ctext x='256' y='226' text-anchor='middle' font-family='Arial,sans-serif' font-size='100' font-weight='900' fill='%231E1B4B'%3E1%3C/text%3E%3Cpath d='M150 300 L362 300 L340 420 L172 420 Z' fill='white' fill-opacity='.12'/%3E%3Ctext x='256' y='400' text-anchor='middle' font-family='Georgia,serif' font-size='46' font-weight='bold' fill='white'%3ECA FINAL%3C/text%3E%3C/svg%3E">
+
+<!-- Inline manifest via JS (no separate file needed) -->
+<script>
+(function(){
+  const ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231E1B4B'/%3E%3Cstop offset='1' stop-color='%234338CA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g4)'/%3E%3Ccircle cx='256' cy='196' r='92' fill='%23FCD34D'/%3E%3Ctext x='256' y='226' text-anchor='middle' font-family='Arial,sans-serif' font-size='100' font-weight='900' fill='%231E1B4B'%3E1%3C/text%3E%3Cpath d='M150 300 L362 300 L340 420 L172 420 Z' fill='white' fill-opacity='.12'/%3E%3Ctext x='256' y='400' text-anchor='middle' font-family='Georgia,serif' font-size='46' font-weight='bold' fill='white'%3ECA FINAL%3C/text%3E%3C/svg%3E";
+  const manifest = {
+    name: "Basit's Daily Tracker",
+    short_name: "CA Tracker",
+    description: "CA Final Exam Prep — AIR 1 Nov 2028",
+    start_url: "./",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: "#1E1B4B",
+    theme_color: "#1E1B4B",
+    icons: [
+      { src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest'; link.href = url;
+  document.currentScript.after(link);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F0F2FA;
+  --surface: #FFFFFF;
+  --surface-2: #F5F6FC;
+  --surface-3: #EAECF7;
+  --border: #E2E5F0;
+  --border-strong: #CDD1E8;
+  --primary: #4338CA;
+  --primary-light: #6366F1;
+  --primary-tint: #EEF0FF;
+  --primary-dark: #3730A3;
+  --text: #18192D;
+  --muted: #60668A;
+  --muted-2: #9FA6C4;
+  --success: #059669;
+  --success-tint: #ECFDF5;
+  --warning: #D97706;
+  --warning-tint: #FFFBEB;
+  --danger: #DC2626;
+  --danger-tint: #FEF2F2;
+  --gold: #B45309;
+  --gold-tint: #FEF3C7;
+  --shadow-sm: 0 1px 3px rgba(28,32,60,.06), 0 4px 12px rgba(28,32,60,.04);
+  --shadow: 0 2px 6px rgba(28,32,60,.07), 0 10px 28px rgba(28,32,60,.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--primary-dark);
+  padding: 16px 20px 14px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.topbar-left { flex: 1; min-width: 0; }
+.eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: .13em;
+  color: rgba(255,255,255,.55); text-transform: uppercase; display: block; margin-bottom: 5px;
+}
+.topbar h1 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400; font-size: 20px; margin: 0; line-height: 1.2; color: #fff;
+}
+.goal-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 700; letter-spacing: .06em;
+  color: var(--gold); background: var(--gold-tint);
+  border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+  text-transform: uppercase; margin-top: 7px;
+}
+.goal-badge::before { content: '★'; font-size: 9px; }
+
+.sync-wrap { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.sync-pill {
+  font-size: 10px; font-weight: 600;
+  color: rgba(255,255,255,.6); background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 999px; padding: 5px 10px;
+  display: flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.sync-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.sync-pill.synced .dot { background: #34D399; }
+.sync-pill.saving .dot { background: #FCD34D; animation: pulse 1.4s ease-in-out infinite; }
+.sync-pill.loading .dot { background: rgba(255,255,255,.5); animation: pulse 1.4s ease-in-out infinite; }
+.sync-pill.error .dot { background: #F87171; }
+.sync-pill.synced { color: rgba(255,255,255,.8); }
+@keyframes pulse { 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.45; transform:scale(.85);} }
+.study-tagline {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+
+/* ---- Main / Tabs ---- */
+main { flex: 1; padding: 18px 18px 110px; }
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  background: var(--surface); border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 20px rgba(28,32,60,.06);
+  display: flex; max-width: 560px; margin: 0 auto;
+}
+.tab-btn {
+  flex: 1; background: none; border: none; color: var(--muted);
+  font-size: 11px; font-weight: 600; letter-spacing: .02em;
+  padding: 12px 4px 10px; cursor: pointer;
+  border-top: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.tab-btn .tab-icon { font-size: 18px; line-height: 1; }
+.tab-btn.active { color: var(--primary); border-top-color: var(--primary); }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+
+/* ---- Shared card / field ---- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+textarea, input[type=text], input[type=date] {
+  width: 100%; background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px;
+  font-family: 'Inter', sans-serif; font-size: 14px; resize: vertical;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea:focus, input[type=text]:focus, input[type=date]:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-tint); outline: none;
+}
+textarea::placeholder, input::placeholder { color: var(--muted-2); }
+label.field-label {
+  display: block; font-size: 11px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+}
+.field-hint { font-size: 12px; color: var(--muted-2); margin-top: 5px; }
+.btn {
+  font-size: 13px; font-weight: 600;
+  border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text); padding: 11px 18px;
+  cursor: pointer; transition: background .15s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+.btn-primary:hover { background: var(--primary-dark); }
+.empty-state { color: var(--muted); font-size: 13.5px; text-align: center; padding: 40px 10px; }
+.empty-state-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+
+/* ---- Badge ---- */
+.badge {
+  font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  border-radius: 999px; padding: 3px 9px;
+}
+.badge-success { background: var(--success-tint); color: var(--success); }
+.badge-warning { background: var(--warning-tint); color: var(--warning); }
+.badge-danger { background: var(--danger-tint); color: var(--danger); }
+
+/* ---- Note card ---- */
+.note-card {
+  background: linear-gradient(135deg, #3730A3 0%, #4338CA 100%);
+  border: none; border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+  box-shadow: 0 4px 18px rgba(67,56,202,.25);
+}
+.note-card .note-eyebrow {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .08em;
+  color: rgba(255,255,255,.65); text-transform: uppercase; margin-bottom: 10px; display: block;
+}
+.note-card .note-body {
+  font-size: 13.5px; line-height: 1.75; color: rgba(255,255,255,.92); margin: 0; white-space: pre-line;
+}
+
+/* ---- Today: field ---- */
+.new-entry .field { margin-bottom: 14px; }
+.new-entry .field:last-of-type { margin-bottom: 16px; }
+#newDate { max-width: 180px; }
+.new-entry textarea { min-height: 90px; }
+#newReview { min-height: 90px; }
+.status-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.save-caption { font-size: 12px; color: var(--muted-2); margin-top: 10px; line-height: 1.5; }
+
+/* ---- Dashboard ---- */
+.section-title { font-size: 16px; font-weight: 700; margin: 0 0 14px; color: var(--text); }
+.overall-hero {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+  border-radius: var(--radius); padding: 20px 20px 18px; margin-bottom: 16px;
+  box-shadow: 0 4px 20px rgba(67,56,202,.3);
+}
+.overall-hero .hero-label {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  color: rgba(255,255,255,.6); text-transform: uppercase; margin-bottom: 4px;
+}
+.overall-hero .hero-pct {
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px; color: #fff; line-height: 1; margin-bottom: 14px;
+}
+.hero-bar-track { height: 8px; background: rgba(255,255,255,.2); border-radius: 5px; overflow: hidden; margin-bottom: 14px; }
+.hero-bar-fill { height: 100%; border-radius: 5px; background: #fff; transition: width .6s ease; }
+.hero-stats { display: flex; gap: 20px; }
+.hero-stat .num { font-size: 18px; font-weight: 800; color: #fff; line-height: 1; }
+.hero-stat .lbl { font-size: 10px; font-weight: 600; letter-spacing: .04em; color: rgba(255,255,255,.6); text-transform: uppercase; margin-top: 3px; }
+
+.subj-card { cursor: pointer; transition: box-shadow .15s, transform .1s; }
+.subj-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.subj-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.subj-name { font-weight: 700; font-size: 14px; color: var(--text); }
+.subj-full { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.subj-pct { font-weight: 800; font-size: 15px; color: var(--primary); }
+.bar-track { height: 6px; border-radius: 5px; background: var(--surface-3); overflow: hidden; margin-bottom: 5px; }
+.bar-fill { height: 100%; border-radius: 5px; background: var(--primary); transition: width .5s ease; }
+.bar-fill.green { background: var(--success); }
+.subj-meta-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+/* ---- Subjects ---- */
+.chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; -ms-overflow-style: none; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border-strong); border-radius: 999px; padding: 7px 14px;
+  background: var(--surface); color: var(--muted); cursor: pointer; white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.subj-header { margin-bottom: 14px; }
+.subj-header h2 { margin-bottom: 3px; }
+.subj-header .subj-full-name { color: var(--muted); font-size: 12.5px; }
+.subj-progress-row { display: flex; gap: 18px; margin-top: 10px; }
+.stat-block .num { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1; }
+.stat-block .lbl { font-size: 10px; font-weight: 600; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+.section-header {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  color: var(--primary); text-transform: uppercase; margin: 18px 0 6px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.chapter-row {
+  display: flex; align-items: center; gap: 12px; padding: 12px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.chapter-num { font-size: 11.5px; font-weight: 600; color: var(--muted-2); width: 22px; flex: none; text-align: right; }
+.chapter-info { flex: 1; min-width: 0; }
+.chapter-name { font-size: 13.5px; line-height: 1.35; margin-bottom: 6px; color: var(--text); }
+.complete-toggle { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: var(--muted); cursor: pointer; text-transform: uppercase; }
+.complete-toggle input { accent-color: var(--primary); width: 13px; height: 13px; cursor: pointer; }
+.complete-toggle.done { color: var(--success); }
+.tally-group { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tally-label { font-size: 9px; font-weight: 700; letter-spacing: .08em; color: var(--muted-2); }
+.tally-marks { position: relative; display: flex; gap: 4px; height: 24px; align-items: flex-end; }
+.tally-stroke {
+  width: 5px; height: 22px; border-radius: 2px; background: var(--surface-3);
+  border: 1px solid var(--border-strong); transform: rotate(-7deg); cursor: pointer;
+  padding: 0; transition: background .15s;
+}
+.tally-stroke.active { background: var(--success); border-color: var(--success); }
+.tally-stroke:nth-child(2) { transform: rotate(-2deg) translateY(-1px); }
+.tally-stroke:nth-child(3) { transform: rotate(4deg); }
+.tally-marks.complete::after {
+  content: ''; position: absolute; left: -3px; right: -3px; top: 9px; height: 3px;
+  background: var(--primary); transform: rotate(-22deg); border-radius: 2px;
+}
+
+/* ---- History tab ---- */
+.history-toolbar {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+}
+.history-search-wrap { flex: 1; position: relative; }
+.history-search-wrap .search-icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  font-size: 14px; pointer-events: none; opacity: .45;
+}
+.history-search {
+  width: 100%; padding: 9px 12px 9px 32px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 999px; font-size: 13px; color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+.history-search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-tint); outline: none; }
+.history-filter-btn {
+  flex: none; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  border: 1.5px solid var(--border-strong); border-radius: 999px;
+  padding: 8px 12px; background: var(--surface); color: var(--muted); cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s; white-space: nowrap;
+}
+.history-filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.history-stats-row {
+  display: flex; gap: 8px; margin-bottom: 16px;
+}
+.hist-stat {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow-sm);
+}
+.hist-stat .hs-num { font-size: 20px; font-weight: 800; color: var(--primary); line-height: 1; }
+.hist-stat .hs-lbl { font-size: 9.5px; font-weight: 700; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+
+/* Month group */
+.hist-month-group { margin-bottom: 8px; }
+.hist-month-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--primary); padding: 6px 0 8px;
+  border-bottom: 1px solid var(--border); margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hist-month-count { font-size: 10px; font-weight: 600; color: var(--muted-2); letter-spacing: 0; text-transform: none; }
+
+/* Timeline entry */
+.hist-entry {
+  display: flex; gap: 12px; margin-bottom: 10px;
+}
+.hist-timeline-col { display: flex; flex-direction: column; align-items: center; flex: none; width: 36px; }
+.hist-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--primary); border: 2px solid var(--primary-tint);
+  flex: none; margin-top: 14px; z-index: 1;
+}
+.hist-dot.reviewed { background: var(--success); border-color: var(--success-tint); }
+.hist-dot.pending  { background: var(--warning); border-color: var(--warning-tint); }
+.hist-line { flex: 1; width: 2px; background: var(--border); margin-top: 4px; }
+.hist-entry:last-child .hist-line { display: none; }
+
+.hist-card {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm);
+  margin-bottom: 2px;
+}
+.hist-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; cursor: pointer; user-select: none;
+  transition: background .15s;
+}
+.hist-card-head:hover { background: var(--surface-2); }
+.hist-card-head.open { border-bottom: 1px solid var(--border); }
+.hist-head-left { display: flex; flex-direction: column; gap: 2px; }
+.hist-date-main { font-size: 15px; font-weight: 700; color: var(--text); }
+.hist-date-sub  { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .03em; text-transform: uppercase; }
+.hist-head-right { display: flex; align-items: center; gap: 7px; }
+.hist-chevron { font-size: 16px; color: var(--muted-2); transition: transform .2s; line-height: 1; }
+.hist-chevron.open { transform: rotate(90deg); }
+
+/* Work preview shown in collapsed state */
+.hist-preview {
+  font-size: 12px; color: var(--muted); padding: 0 14px 11px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-bottom: 1px solid transparent;
+}
+
+.hist-card-body { padding: 13px 14px; display: none; }
+.hist-card-body.open { display: block; }
+.hist-body-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+}
+.hist-body-label + * { margin-top: 0; }
+.hist-work-text {
+  font-size: 13.5px; line-height: 1.72; color: var(--text);
+  background: var(--surface-2); border-radius: 8px; padding: 10px 12px;
+  white-space: pre-wrap; word-break: break-word; margin-bottom: 12px;
+}
+.hist-review-box {
+  background: var(--primary-tint); border-left: 3px solid var(--primary);
+  border-radius: 8px; padding: 10px 12px;
+  font-size: 13.5px; line-height: 1.72; color: var(--text);
+  white-space: pre-wrap; word-break: break-word;
+}
+.hist-review-box .hist-review-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--primary); margin-bottom: 6px;
+}
+.hist-no-review {
+  font-size: 12px; color: var(--muted-2); font-style: italic; margin-top: 8px;
+}
+
+/* Edit-in-history button */
+.hist-edit-btn {
+  margin-top: 10px; font-size: 11.5px; font-weight: 600;
+  color: var(--primary); background: var(--primary-tint);
+  border: 1px solid var(--primary); border-radius: 8px; padding: 7px 12px;
+  cursor: pointer; transition: background .15s;
+}
+.hist-edit-btn:hover { background: var(--primary); color: #fff; }
+
+/* ---- Weekly Report ---- */
+.week-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.week-nav-label { font-size: 14px; font-weight: 700; color: var(--text); }
+.week-nav-btn {
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600;
+  color: var(--muted); cursor: pointer; transition: background .15s;
+}
+.week-nav-btn:hover { background: var(--surface-3); }
+.week-nav-btn:disabled { opacity: .4; cursor: default; }
+
+.week-summary-hero {
+  background: linear-gradient(135deg, #1E1B4B, var(--primary-dark));
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
+  box-shadow: 0 4px 18px rgba(28,20,80,.25);
+}
+.week-summary-hero .wsh-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: rgba(255,255,255,.55); text-transform: uppercase; margin-bottom: 2px; }
+.week-summary-hero .wsh-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: #fff; margin-bottom: 14px; line-height: 1.2; }
+.week-stats { display: flex; gap: 14px; }
+.week-stat-box {
+  flex: 1; background: rgba(255,255,255,.1); border-radius: 10px; padding: 12px 10px; text-align: center;
+}
+.week-stat-box .wsb-num { font-size: 22px; font-weight: 800; color: #fff; line-height: 1; }
+.week-stat-box .wsb-lbl { font-size: 9.5px; font-weight: 600; letter-spacing: .06em; color: rgba(255,255,255,.6); text-transform: uppercase; margin-top: 4px; }
+
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 14px; }
+.week-day-cell {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 4px; text-align: center; min-height: 72px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transition: box-shadow .15s, transform .1s;
+}
+.week-day-cell.has-entry { border-color: var(--primary); background: var(--primary-tint); cursor: pointer; }
+.week-day-cell.has-entry:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.week-day-cell.is-today { box-shadow: 0 0 0 2px var(--primary); }
+.week-day-cell.no-entry { background: var(--surface-2); }
+.wdc-day { font-size: 9.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.wdc-date { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1; }
+.wdc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); margin-top: 2px; }
+.wdc-reviewed { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+
+.week-entries-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 16px 0 10px; }
+.week-entry-row {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.week-entry-row-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.week-day-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--primary-dark); background: var(--primary-tint);
+  border-radius: 999px; padding: 3px 9px;
+}
+.week-entry-date { font-size: 12px; font-weight: 600; color: var(--muted); }
+.week-work-text { font-size: 13px; line-height: 1.65; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+.week-review-box {
+  margin-top: 10px; padding: 10px 12px;
+  background: var(--primary-tint); border-left: 3px solid var(--primary);
+  border-radius: 8px; font-size: 12.5px; line-height: 1.65; color: var(--text);
+  white-space: pre-wrap; word-break: break-word;
+}
+.week-review-label { font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--primary); margin-bottom: 5px; }
+.week-no-entries { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; text-align: center; }
+
+/* ---- Weekly Ma'am Review Panel ---- */
+.week-maam-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-top: 18px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.week-maam-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; cursor: pointer; user-select: none;
+  background: linear-gradient(90deg, #1E1B4B 0%, var(--primary-dark) 100%);
+}
+.week-maam-panel-head-left { display: flex; flex-direction: column; gap: 3px; }
+.wmp-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  color: rgba(255,255,255,.55); text-transform: uppercase;
+}
+.wmp-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px; color: #fff; line-height: 1;
+}
+.wmp-chevron {
+  font-size: 20px; color: rgba(255,255,255,.6);
+  transition: transform .2s; line-height: 1;
+}
+.wmp-chevron.open { transform: rotate(90deg); }
+
+.week-maam-panel-body { display: none; padding: 16px; }
+.week-maam-panel-body.open { display: block; }
+
+/* Existing weekly review display */
+.weekly-review-display {
+  background: linear-gradient(135deg, #ECFDF5, #F0FFF8);
+  border: 1px solid #6EE7B7; border-left: 4px solid var(--success);
+  border-radius: 10px; padding: 14px; margin-bottom: 14px;
+}
+.wrd-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.wrd-label {
+  font-size: 10px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--success);
+}
+.wrd-date { font-size: 11px; color: var(--muted); font-weight: 500; }
+.wrd-text { font-size: 13.5px; line-height: 1.75; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+
+/* Consistency pills */
+.consistency-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.consistency-chip {
+  font-size: 11px; font-weight: 600; border-radius: 999px;
+  padding: 5px 12px; cursor: pointer; border: 1.5px solid var(--border-strong);
+  background: var(--surface-2); color: var(--muted);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.consistency-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.wmp-textarea { min-height: 110px; margin-bottom: 12px; }
+.wmp-action-row { display: flex; gap: 8px; align-items: center; }
+.wmp-save-status { font-size: 12px; color: var(--muted-2); }
+.wmp-save-status.ok { color: var(--success); font-weight: 600; }
+.wmp-save-status.err { color: var(--danger); font-weight: 600; }
+
+/* Setup banner ---- */
+.setup-banner {
+  position: fixed; inset: 0; z-index: 100; background: rgba(240,242,250,.96);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.setup-banner[hidden] { display: none; }
+.setup-card {
+  max-width: 440px; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius); padding: 24px; text-align: left; box-shadow: var(--shadow);
+}
+.setup-card h3 { margin-top: 0; font-size: 17px; font-weight: 700; }
+.setup-card code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 12.5px; }
+.setup-card ol { padding-left: 20px; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ═══════════════════════════════════════════
+   SPLASH SCREEN
+   ═══════════════════════════════════════════ */
+#splash {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(160deg, #1E1B4B 0%, #3730A3 55%, #4338CA 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity .5s ease, transform .5s ease;
+}
+#splash.hide {
+  opacity: 0; transform: scale(1.04); pointer-events: none;
+}
+#splash.gone { display: none; }
+
+.splash-icon {
+  width: 104px; height: 104px;
+  border-radius: 28px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  animation: splash-icon-in .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+.splash-icon svg { width: 104px; height: 104px; display: block; }
+
+.splash-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px; font-weight: 400; color: #fff;
+  margin: 0 0 6px; text-align: center;
+  animation: splash-up .5s .15s ease both;
+}
+.splash-sub {
+  font-size: 12px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: rgba(255,255,255,.55);
+  margin: 0 0 32px; text-align: center;
+  animation: splash-up .5s .25s ease both;
+}
+.splash-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(252,211,77,.15); border: 1px solid rgba(252,211,77,.4);
+  border-radius: 999px; padding: 6px 16px;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: #FCD34D;
+  animation: splash-up .5s .35s ease both;
+}
+.splash-loader {
+  position: absolute; bottom: 52px;
+  width: 48px; height: 3px;
+  background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden;
+  animation: splash-up .4s .4s ease both;
+}
+.splash-loader-bar {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255,255,255,.6), #fff);
+  animation: splash-load 1.8s .5s cubic-bezier(.4,0,.2,1) forwards;
+  width: 0;
+}
+
+@keyframes splash-icon-in {
+  from { opacity:0; transform: scale(.5) rotate(-10deg); }
+  to   { opacity:1; transform: scale(1) rotate(0deg); }
+}
+@keyframes splash-up {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes splash-load {
+  0%   { width: 0; }
+  60%  { width: 70%; }
+  100% { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Splash Screen ── -->
+<div id="splash">
+  <div class="splash-icon">
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1E1B4B"/>
+          <stop offset="1" stop-color="#4338CA"/>
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="url(#g4)"/>
+      <circle cx="256" cy="196" r="92" fill="#FCD34D"/>
+      <text x="256" y="226" text-anchor="middle" font-family="Arial,sans-serif" font-size="100" font-weight="900" fill="#1E1B4B">1</text>
+      <path d="M150 300 L362 300 L340 420 L172 420 Z" fill="white" fill-opacity=".12"/>
+      <text x="256" y="400" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="bold" fill="white">CA FINAL</text>
+    </svg>
+  </div>
+  <h1 class="splash-title">Basit's Study Tracker</h1>
+  <p class="splash-sub">CA Final · Exam Prep</p>
+  <span class="splash-badge">★ AIR 1 · Nov 2028</span>
+  <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+</div>
+
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="eyebrow">CA Final · Exam Prep Tracker</span>
+      <h1>Basit's Daily Tracker</h1>
+      <span class="goal-badge">Nov 2028 · AIR 1</span>
+    </div>
+    <div class="sync-wrap">
+      <div id="syncStatus" class="sync-pill synced"><span class="dot"></span><span class="txt">synced</span></div>
+      <span class="study-tagline">Basit's Study Tracker</span>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-tab="today"><span class="tab-icon">📝</span>Today</button>
+    <button class="tab-btn" data-tab="dashboard"><span class="tab-icon">📊</span>Dashboard</button>
+    <button class="tab-btn" data-tab="subjects"><span class="tab-icon">📚</span>Subjects</button>
+    <button class="tab-btn" data-tab="history"><span class="tab-icon">🗓️</span>History</button>
+    <button class="tab-btn" data-tab="weekly"><span class="tab-icon">📈</span>Weekly</button>
+  </nav>
+</div>
+
+<div id="setupBanner" class="setup-banner" hidden>
+  <div class="setup-card">
+    <h3>One step left</h3>
+    <p style="font-size:13.5px;color:var(--muted);line-height:1.55;">Paste your deployed Apps Script Web App URL into the <code>SCRIPT_URL</code> constant in this file's &lt;script&gt; section.</p>
+    <ol>
+      <li>Create a Google Sheet → Extensions → Apps Script</li>
+      <li>Paste in <code>Code.gs</code> from this project</li>
+      <li>Run <code>setupSheets</code> once — this creates the <strong>WeeklyReviews</strong> tab too</li>
+      <li>Deploy → New deployment → Web app → Execute as <strong>Me</strong>, Access <strong>Anyone</strong></li>
+      <li>Copy the Web App URL into <code>SCRIPT_URL</code> here and save</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG
+   ========================================================= */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxcDiqL6NSuCx2wxUMzl_xjGE8wwAgwZjh2R3rktCmyhMUn8i3hal8f4pyswgK4jJ-I/exec";
+
+const SUBJECTS = ['FR', 'AFM', 'AAA & PE', 'DT', 'IDT'];
+const SUBJECT_FULL = {
+  'FR': 'Financial Reporting',
+  'AFM': 'Advanced Financial Management',
+  'AAA & PE': 'Advanced Auditing, Assurance & Professional Ethics',
+  'DT': 'Direct Tax Laws & International Taxation',
+  'IDT': 'Indirect Tax Laws'
+};
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAY_FULL  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+const state = {
+  logs: [],
+  subjects: {},
+  weeklyReviews: {},   // key: weekStartISO → { rating, consistency, comment, savedAt }
+  activeTab: 'today',
+  activeSubject: 'FR',
+  selectedDate: todayISO(),
+  weekOffset: 0,
+  loaded: false,
+  openHistoryId: null,
+  historyFilter: 'all',   // 'all' | 'reviewed' | 'pending'
+  historySearch: '',
+  weekPanelOpen: true,
+  weekConsistency: '',     // temp chip selection
+  weekSavingStatus: ''     // '', 'saving', 'ok', 'err'
+};
+
+/* ---- Networking ---- */
+function setSync(status) {
+  const el = document.getElementById('syncStatus');
+  el.className = 'sync-pill ' + status;
+  el.querySelector('.txt').textContent =
+    status === 'loading' ? 'loading' :
+    status === 'saving'  ? 'saving'  :
+    status === 'error'   ? 'offline' : 'synced';
+}
+
+/* ── Splash dismiss ── */
+function dismissSplash() {
+  const s = document.getElementById('splash');
+  if (!s || s.classList.contains('hide')) return;
+  s.classList.add('hide');
+  setTimeout(() => s.classList.add('gone'), 520);
+}
+
+/* ── Cache helpers ── */
+const CACHE_KEY     = 'bdt_cache_v2';
+const CACHE_MAX_AGE = 5 * 60 * 1000; // 5 minutes — show stale data instantly
+
+function saveCache(data) {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch(e) {}
+}
+function loadCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const { ts, data } = JSON.parse(raw);
+    if (Date.now() - ts > CACHE_MAX_AGE) return null;
+    return data;
+  } catch(e) { return null; }
+}
+
+function applyData(data) {
+  state.logs = (data.logs || []).sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return Number(b.id) - Number(a.id);
+  });
+  state.subjects      = data.subjects || {};
+  state.weeklyReviews = data.weeklyReviews || {};
+  state.loaded        = true;
+  const thisWeekSaved = state.weeklyReviews[getWeekDates(0)[0]];
+  if (thisWeekSaved) state.weekConsistency = thisWeekSaved.consistency || '';
+}
+
+async function loadData() {
+  if (SCRIPT_URL.indexOf('PASTE_YOUR') === 0) {
+    document.getElementById('setupBanner').hidden = false;
+    setSync('error'); dismissSplash(); return;
+  }
+
+  /* 1. Show cached data immediately (zero wait) */
+  const cached = loadCache();
+  if (cached) {
+    applyData(cached);
+    setSync('synced');
+    render();
+    dismissSplash();
+  } else {
+    setSync('loading');
+  }
+
+  /* 2. Fetch fresh data in background */
+  try {
+    const res  = await fetch(SCRIPT_URL);
+    const data = await res.json();
+    saveCache(data);
+    applyData(data);
+    setSync('synced');
+  } catch (err) {
+    console.error(err);
+    if (!cached) setSync('error'); // only show error if we had nothing cached
+  }
+  render();
+  dismissSplash(); // ensure dismissed even if cache was empty
+}
+
+async function postAction(payload) {
+  setSync('saving');
+  try {
+    const res  = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    setSync('synced'); return data;
+  } catch (err) {
+    console.error(err); setSync('error'); return { success: false };
+  }
+}
+
+/* ---- Mutations ---- */
+function findLogByDate(date) { return state.logs.find(l => l.date === date); }
+
+function onDateChange(value) {
+  state.selectedDate = value || todayISO(); render();
+}
+
+async function saveTodayEntry() {
+  const workEl   = document.getElementById('newWork');
+  const reviewEl = document.getElementById('newReview');
+  const dateEl   = document.getElementById('newDate');
+  const date     = dateEl.value || todayISO();
+  const work     = workEl.value.trim();
+  const review   = reviewEl.value.trim();
+  if (!work) { workEl.focus(); return; }
+  state.selectedDate = date;
+  const existing = findLogByDate(date);
+  if (existing) {
+    existing.work = work; existing.review = review; render();
+    await postAction({ action: 'updateLog', id: existing.id, field: 'work',   value: work });
+    await postAction({ action: 'updateLog', id: existing.id, field: 'review', value: review });
+  } else {
+    const tempId = 'tmp-' + Date.now();
+    const entry  = { id: tempId, date, work, review, comment: '' };
+    state.logs.unshift(entry); render();
+    const resp = await postAction({ action: 'addLog', date, work });
+    if (resp.success) { entry.id = resp.id; }
+    if (review) await postAction({ action: 'updateLog', id: entry.id, field: 'review', value: review });
+  }
+  render();
+}
+
+async function toggleChapter(subject, rowId, field) {
+  const rows = state.subjects[subject] || [];
+  const row  = rows.find(r => r.rowId === rowId);
+  if (!row) return;
+  row[field] = !row[field]; render();
+  await postAction({ action: 'updateChapter', subject, rowId, field, value: row[field] });
+}
+
+/* ---- Helpers ---- */
+function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+function fmtDateDDMMYY(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + (iso.length <= 10 ? 'T00:00:00' : ''));
+  if (isNaN(d)) return iso;
+  const dd   = String(d.getDate()).padStart(2, '0');
+  const mm   = String(d.getMonth() + 1).padStart(2, '0');
+  const yy   = String(d.getFullYear()).slice(2);
+  return `${dd}/${mm}/${yy}`;
+}
+
+function fmtDateLong(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+}
+
+function getDayName(iso) {
+  const d = new Date(iso + 'T00:00:00');
+  return DAY_NAMES[d.getDay()];
+}
+function getDayFull(iso) {
+  const d = new Date(iso + 'T00:00:00');
+  return DAY_FULL[d.getDay()];
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function subjectStats(subject) {
+  const rows      = (state.subjects[subject] || []).filter(r => !r.header);
+  const total     = rows.length;
+  const completed = rows.filter(r => r.completed).length;
+  const revDone   = rows.reduce((s, r) => s + (r.rev1?1:0) + (r.rev2?1:0) + (r.rev3?1:0), 0);
+  return { total, completed, revDone, revTotal: total * 3 };
+}
+
+/* ---- Week helper ---- */
+function getWeekDates(offset) {
+  const today = new Date();
+  const dow   = today.getDay(); // 0=Sun
+  const mon   = new Date(today);
+  mon.setDate(today.getDate() - ((dow + 6) % 7) + offset * 7);
+  const dates = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon);
+    d.setDate(mon.getDate() + i);
+    dates.push(d.toISOString().slice(0, 10));
+  }
+  return dates;
+}
+
+/* ===========================================================
+   RENDER: Today
+   =========================================================== */
+function renderToday() {
+  const date      = state.selectedDate || todayISO();
+  const entry     = findLogByDate(date);
+  const isToday   = date === todayISO();
+  const hasReview = !!(entry && entry.review && entry.review.trim());
+  const hintText  = entry
+    ? `Editing saved entry for ${fmtDateDDMMYY(date)}.`
+    : (isToday ? 'No entry saved for today yet.' : `No entry saved for ${fmtDateDDMMYY(date)} yet.`);
+
+  return `
+    <div class="note-card">
+      <span class="note-eyebrow">✉️ A note from Basit to Ma'am</span>
+      <p class="note-body">Ma'am,\n\nPlease give me your honest review on my daily progress. I don't mind if you scold me or point out my mistakes — your genuine feedback will help me improve and stay consistent.\n\nIf I am lagging or not putting in enough effort, please tell me clearly. I will follow every instruction you give me.\n\n— Basit</p>
+    </div>
+
+    <div class="card new-entry">
+      <div class="field">
+        <label class="field-label">Date</label>
+        <input type="date" id="newDate" value="${date}" max="${todayISO()}" onchange="onDateChange(this.value)">
+        <div class="field-hint">${hintText}</div>
+      </div>
+      <div class="field">
+        <label class="field-label">Today's Work</label>
+        <textarea id="newWork" placeholder="What did you study today?">${escapeHtml(entry ? entry.work : '')}</textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Ma'am's Review &amp; Guidance</label>
+        <textarea id="newReview" placeholder="Add your rating, comments, advice or instructions here...">${escapeHtml(entry ? entry.review : '')}</textarea>
+        <div class="status-row">
+          ${hasReview
+            ? '<span class="badge badge-success">✓ Reviewed</span>'
+            : '<span class="badge badge-warning">Awaiting review</span>'}
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveTodayEntry()">Save Entry</button>
+      <div class="save-caption">Both boxes save straight to your Google Sheet — open the sheet anytime for the full history.</div>
+    </div>
+  `;
+}
+
+/* ===========================================================
+   RENDER: Dashboard
+   =========================================================== */
+function renderDashboard() {
+  let totalCh = 0, doneCh = 0, totalRev = 0, doneRev = 0;
+  const cards = SUBJECTS.map(s => {
+    const st     = subjectStats(s);
+    totalCh += st.total; doneCh += st.completed;
+    totalRev += st.revTotal; doneRev += st.revDone;
+    const pct    = st.total ? Math.round((st.completed / st.total) * 100) : 0;
+    const revPct = st.revTotal ? Math.round((st.revDone / st.revTotal) * 100) : 0;
+    return `
+      <div class="card subj-card" onclick="goSubject('${s}')">
+        <div class="subj-card-top">
+          <div>
+            <div class="subj-name">${s}</div>
+            <div class="subj-full">${SUBJECT_FULL[s]}</div>
+          </div>
+          <div class="subj-pct">${pct}%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:${revPct}%"></div></div>
+        <div class="subj-meta-row">
+          <span>${st.completed}/${st.total} chapters</span>
+          <span>${st.revDone}/${st.revTotal} revisions</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  const overallPct = totalCh ? Math.round((doneCh / totalCh) * 100) : 0;
+
+  return `
+    <div class="overall-hero">
+      <div class="hero-label">Overall Progress</div>
+      <div class="hero-pct">${overallPct}%</div>
+      <div class="hero-bar-track"><div class="hero-bar-fill" style="width:${overallPct}%"></div></div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">${doneCh}/${totalCh}</div><div class="lbl">Chapters done</div></div>
+        <div class="hero-stat"><div class="num">${doneRev}/${totalRev}</div><div class="lbl">Revisions done</div></div>
+        <div class="hero-stat"><div class="num">${state.logs.length}</div><div class="lbl">Days logged</div></div>
+      </div>
+    </div>
+    <h2 class="section-title">By subject</h2>
+    ${cards}
+  `;
+}
+
+function goSubject(s) {
+  state.activeSubject = s;
+  state.activeTab = 'subjects';
+  setActiveTabButton('subjects');
+  render();
+}
+
+/* ===========================================================
+   RENDER: Subjects
+   =========================================================== */
+function renderSubjects() {
+  const chips = SUBJECTS.map(s => `
+    <button class="chip ${s === state.activeSubject ? 'active' : ''}" onclick="selectSubject('${s}')">${s}</button>
+  `).join('');
+
+  const subject = state.activeSubject;
+  const rows    = state.subjects[subject] || [];
+  const st      = subjectStats(subject);
+  const pct     = st.total ? Math.round((st.completed / st.total) * 100) : 0;
+
+  const rowsHtml = rows.map(r => {
+    if (r.header) return `<div class="section-header">${escapeHtml(r.chapterNo)}</div>`;
+    const revAllDone = r.rev1 && r.rev2 && r.rev3;
+    return `
+      <div class="chapter-row">
+        <div class="chapter-num">${String(r.chapterNo).padStart(2,'0')}</div>
+        <div class="chapter-info">
+          <div class="chapter-name">${escapeHtml(r.name)}</div>
+          <label class="complete-toggle ${r.completed ? 'done' : ''}">
+            <input type="checkbox" ${r.completed ? 'checked' : ''} onchange="toggleChapter('${subject}', ${r.rowId}, 'completed')">
+            ${r.completed ? 'Completed' : 'Mark complete'}
+          </label>
+        </div>
+        <div class="tally-group">
+          <span class="tally-label">REV</span>
+          <div class="tally-marks ${revAllDone ? 'complete' : ''}">
+            <button class="tally-stroke ${r.rev1 ? 'active' : ''}" aria-label="Revision 1" onclick="toggleChapter('${subject}', ${r.rowId}, 'rev1')"></button>
+            <button class="tally-stroke ${r.rev2 ? 'active' : ''}" aria-label="Revision 2" onclick="toggleChapter('${subject}', ${r.rowId}, 'rev2')"></button>
+            <button class="tally-stroke ${r.rev3 ? 'active' : ''}" aria-label="Revision 3" onclick="toggleChapter('${subject}', ${r.rowId}, 'rev3')"></button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="chip-row">${chips}</div>
+    <div class="subj-header">
+      <h2 class="section-title" style="margin-bottom:2px;">${subject}</h2>
+      <div class="subj-full-name">${SUBJECT_FULL[subject]}</div>
+      <div class="subj-progress-row">
+        <div class="stat-block"><div class="num" style="font-size:18px;">${st.completed}/${st.total}</div><div class="lbl">Chapters</div></div>
+        <div class="stat-block"><div class="num" style="font-size:18px;">${st.revDone}/${st.revTotal}</div><div class="lbl">Revisions</div></div>
+        <div class="stat-block"><div class="num" style="font-size:18px;">${pct}%</div><div class="lbl">Done</div></div>
+      </div>
+    </div>
+    ${rowsHtml || '<div class="empty-state">No chapters loaded — run setupSheets() in Apps Script.</div>'}
+  `;
+}
+
+function selectSubject(s) { state.activeSubject = s; render(); }
+
+/* ===========================================================
+   RENDER: History
+   =========================================================== */
+function renderHistory() {
+  // ── 1. Deduplicate: keep only the most-recent entry per date ──
+  const seenDates = new Set();
+  const uniqueLogs = [];
+  // logs are already sorted newest-first
+  for (const log of state.logs) {
+    if (!seenDates.has(log.date)) {
+      seenDates.add(log.date);
+      uniqueLogs.push(log);
+    }
+  }
+
+  // ── 2. Filter ──
+  const q = state.historySearch.toLowerCase().trim();
+  let filtered = uniqueLogs.filter(log => {
+    if (state.historyFilter === 'reviewed' && !(log.review && log.review.trim())) return false;
+    if (state.historyFilter === 'pending'  &&  (log.review && log.review.trim())) return false;
+    if (q && !log.work.toLowerCase().includes(q) && !(log.review || '').toLowerCase().includes(q) && !log.date.includes(q)) return false;
+    return true;
+  });
+
+  // ── 3. Stats (from deduplicated full set) ──
+  const totalDays    = uniqueLogs.length;
+  const reviewedCnt  = uniqueLogs.filter(l => l.review && l.review.trim()).length;
+  const pendingCnt   = totalDays - reviewedCnt;
+  const streakCnt    = calcStreak(uniqueLogs);
+
+  const statsBar = `
+    <div class="history-stats-row">
+      <div class="hist-stat"><div class="hs-num">${totalDays}</div><div class="hs-lbl">Total Days</div></div>
+      <div class="hist-stat"><div class="hs-num" style="color:var(--success);">${reviewedCnt}</div><div class="hs-lbl">Reviewed</div></div>
+      <div class="hist-stat"><div class="hs-num" style="color:var(--warning);">${pendingCnt}</div><div class="hs-lbl">Pending</div></div>
+      <div class="hist-stat"><div class="hs-num" style="color:var(--gold);">${streakCnt}</div><div class="hs-lbl">🔥 Streak</div></div>
+    </div>`;
+
+  const toolbar = `
+    <div class="history-toolbar">
+      <div class="history-search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="history-search" type="text" placeholder="Search entries…"
+          value="${escapeHtml(state.historySearch)}"
+          oninput="onHistorySearch(this.value)">
+      </div>
+    </div>
+    <div style="display:flex; gap:6px; margin-bottom:14px;">
+      <button class="history-filter-btn ${state.historyFilter==='all'?'active':''}"     onclick="setHistoryFilter('all')">All</button>
+      <button class="history-filter-btn ${state.historyFilter==='reviewed'?'active':''}" onclick="setHistoryFilter('reviewed')">✓ Reviewed</button>
+      <button class="history-filter-btn ${state.historyFilter==='pending'?'active':''}"  onclick="setHistoryFilter('pending')">⏳ Pending</button>
+    </div>`;
+
+  if (!uniqueLogs.length) return `
+    ${toolbar}
+    <div class="empty-state">
+      <span class="empty-state-icon">🗓️</span>
+      No entries yet. Start logging from the Today tab!
+    </div>`;
+
+  if (!filtered.length) return `
+    ${statsBar}${toolbar}
+    <div class="empty-state">
+      <span class="empty-state-icon">🔍</span>
+      No entries match your search.
+    </div>`;
+
+  // ── 4. Group by Month ──
+  const groups = {};
+  const groupOrder = [];
+  filtered.forEach(log => {
+    const d   = new Date(log.date + 'T00:00:00');
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    const lbl = d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+    if (!groups[key]) { groups[key] = { label: lbl, entries: [] }; groupOrder.push(key); }
+    groups[key].entries.push(log);
+  });
+
+  // ── 5. Render groups ──
+  const groupsHtml = groupOrder.map(key => {
+    const { label, entries } = groups[key];
+    const lastIdx = entries.length - 1;
+
+    const entriesHtml = entries.map((log, idx) => {
+      const isOpen    = state.openHistoryId === log.id;
+      const hasReview = !!(log.review && log.review.trim());
+      const dayName   = getDayFull(log.date);
+      const preview   = (log.work || '').replace(/\n/g, ' ').slice(0, 60) + ((log.work || '').length > 60 ? '…' : '');
+
+      return `
+        <div class="hist-entry">
+          <div class="hist-timeline-col">
+            <div class="hist-dot ${hasReview ? 'reviewed' : 'pending'}"></div>
+            ${idx < lastIdx ? '<div class="hist-line"></div>' : ''}
+          </div>
+          <div class="hist-card" style="margin-bottom:${idx < lastIdx ? '0' : '0'}px;">
+            <div class="hist-card-head ${isOpen ? 'open' : ''}" onclick="toggleHistoryEntry('${log.id}')">
+              <div class="hist-head-left">
+                <div class="hist-date-main">${fmtDateDDMMYY(log.date)}</div>
+                <div class="hist-date-sub">${dayName}</div>
+              </div>
+              <div class="hist-head-right">
+                ${hasReview
+                  ? '<span class="badge badge-success">Reviewed</span>'
+                  : '<span class="badge badge-warning">Pending</span>'}
+                <span class="hist-chevron ${isOpen ? 'open' : ''}">›</span>
+              </div>
+            </div>
+            ${!isOpen ? `<div class="hist-preview">${escapeHtml(preview)}</div>` : ''}
+            <div class="hist-card-body ${isOpen ? 'open' : ''}">
+              <div class="hist-body-label">Work Done</div>
+              <div class="hist-work-text">${escapeHtml(log.work)}</div>
+              ${hasReview
+                ? `<div class="hist-review-box">
+                    <div class="hist-review-label">✍️ Ma'am's Review</div>
+                    ${escapeHtml(log.review)}
+                   </div>`
+                : `<div class="hist-no-review">No review added yet for this day.</div>`}
+              <button class="hist-edit-btn" onclick="editFromHistory('${log.date}')">✏️ Edit this entry</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="hist-month-group">
+        <div class="hist-month-label">
+          ${label}
+          <span class="hist-month-count">${entries.length} day${entries.length!==1?'s':''}</span>
+        </div>
+        ${entriesHtml}
+      </div>`;
+  }).join('');
+
+  return `${statsBar}${toolbar}${groupsHtml}`;
+}
+
+function calcStreak(logs) {
+  // logs sorted newest-first, deduplicated
+  if (!logs.length) return 0;
+  let streak = 0;
+  let cursor = new Date(todayISO() + 'T00:00:00');
+  const dateSet = new Set(logs.map(l => l.date));
+  while (true) {
+    const iso = cursor.toISOString().slice(0, 10);
+    if (dateSet.has(iso)) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+    } else break;
+  }
+  return streak;
+}
+
+function toggleHistoryEntry(id) {
+  state.openHistoryId = state.openHistoryId === id ? null : id;
+  render();
+}
+
+function setHistoryFilter(f) {
+  state.historyFilter = f;
+  state.openHistoryId = null;
+  render();
+}
+
+function onHistorySearch(val) {
+  state.historySearch = val;
+  state.openHistoryId = null;
+  render();
+}
+
+function editFromHistory(date) {
+  state.selectedDate = date;
+  switchTab('today');
+}
+
+/* ===========================================================
+   RENDER: Weekly Report
+   =========================================================== */
+function renderWeekly() {
+  const today      = todayISO();
+  const weekDates  = getWeekDates(state.weekOffset);
+  const startDate  = weekDates[0];
+  const endDate    = weekDates[6];
+  const isCurrent  = state.weekOffset === 0;
+
+  const weekLabel = `${fmtDateDDMMYY(startDate)} – ${fmtDateDDMMYY(endDate)}`;
+
+  // Entries this week
+  const weekEntries = weekDates
+    .map(d => ({ date: d, log: findLogByDate(d) }))
+    .filter(x => x.log);
+
+  const totalDays    = weekEntries.length;
+  const reviewedDays = weekEntries.filter(x => x.log.review && x.log.review.trim()).length;
+
+  // Calendar grid (Mon–Sun)
+  const gridCells = weekDates.map(date => {
+    const log      = findLogByDate(date);
+    const isToday  = date === today;
+    const dayAbbr  = getDayName(date);
+    const dayNum   = parseInt(date.slice(8), 10);
+    const hasEntry = !!log;
+    const reviewed = !!(log && log.review && log.review.trim());
+    return `
+      <div class="week-day-cell ${hasEntry ? 'has-entry' : 'no-entry'} ${isToday ? 'is-today' : ''}"
+           ${hasEntry ? `onclick="toggleHistoryEntry('${log.id}'); switchTab('history');"` : ''}>
+        <span class="wdc-day">${dayAbbr}</span>
+        <span class="wdc-date">${dayNum}</span>
+        ${hasEntry ? `<span class="wdc-dot"></span>` : ''}
+        ${reviewed  ? `<span class="wdc-reviewed"></span>` : ''}
+      </div>`;
+  }).join('');
+
+  const entriesHtml = weekEntries.length
+    ? weekEntries.map(({ date, log }) => `
+        <div class="week-entry-row">
+          <div class="week-entry-row-head">
+            <span class="week-day-badge">${getDayFull(date)}</span>
+            <span class="week-entry-date">${fmtDateDDMMYY(date)}</span>
+          </div>
+          <div class="week-work-text">${escapeHtml(log.work)}</div>
+          ${log.review && log.review.trim() ? `
+            <div class="week-review-box">
+              <div class="week-review-label">Ma'am's Daily Note</div>
+              ${escapeHtml(log.review)}
+            </div>` : ''}
+        </div>`).join('')
+    : `<div class="week-no-entries">
+        <span class="empty-state-icon">📭</span>
+        <div class="empty-state" style="padding:10px 0 0;">No entries logged this week yet.</div>
+       </div>`;
+
+  /* ---- Ma'am's Weekly Review Panel ---- */
+  const saved       = state.weeklyReviews[startDate];
+  const panelOpen   = state.weekPanelOpen;
+  const curConsist  = state.weekConsistency ? state.weekConsistency : (saved ? saved.consistency : '');
+  const curComment  = saved ? saved.comment : '';
+  const hasSaved    = !!(saved && (saved.comment || saved.consistency));
+  const savingStatus = state.weekSavingStatus;
+
+  const CONSISTENCY_OPTIONS = [
+    { val: 'excellent',   label: '🔥 Excellent' },
+    { val: 'good',        label: '✅ Good' },
+    { val: 'average',     label: '⚠️ Average' },
+    { val: 'poor',        label: '❌ Poor' },
+    { val: 'needs-push',  label: '💪 Needs Push' }
+  ];
+  const chips = CONSISTENCY_OPTIONS.map(o => `
+    <button class="consistency-chip ${curConsist === o.val ? 'selected' : ''}"
+            onclick="setWeekConsistency('${o.val}')">${o.label}</button>`
+  ).join('');
+
+  const statusHtml =
+    savingStatus === 'saving' ? `<span class="wmp-save-status">Saving…</span>` :
+    savingStatus === 'ok'     ? `<span class="wmp-save-status ok">✓ Saved to sheet</span>` :
+    savingStatus === 'err'    ? `<span class="wmp-save-status err">⚠ Save failed — check connection</span>` : '';
+
+  const existingReviewBlock = hasSaved ? `
+    <div class="weekly-review-display">
+      <div class="wrd-head">
+        <span class="wrd-label">✍️ Ma'am's Weekly Review</span>
+        <span class="wrd-date">Saved ${fmtDateDDMMYY(saved.savedAt ? saved.savedAt.slice(0,10) : startDate)}</span>
+      </div>
+      ${saved.consistency ? `<div style="margin-bottom:8px;"><span class="badge badge-success" style="text-transform:none;">${CONSISTENCY_OPTIONS.find(o=>o.val===saved.consistency)?.label || saved.consistency}</span></div>` : ''}
+      ${saved.comment ? `<div class="wrd-text">${escapeHtml(saved.comment)}</div>` : ''}
+    </div>` : '';
+
+  const maamPanel = `
+    <div class="week-maam-panel">
+      <div class="week-maam-panel-head" onclick="toggleWeekPanel()">
+        <div class="week-maam-panel-head-left">
+          <span class="wmp-eyebrow">For Ma'am · ${weekLabel}</span>
+          <span class="wmp-title">Weekly Review &amp; Feedback</span>
+        </div>
+        <span class="wmp-chevron ${panelOpen ? 'open' : ''}">›</span>
+      </div>
+      <div class="week-maam-panel-body ${panelOpen ? 'open' : ''}">
+
+        ${existingReviewBlock}
+
+        <p style="font-size:13px; color:var(--muted); line-height:1.6; margin:0 0 14px;">
+          Ma'am, please review Basit's work for the week of <strong>${weekLabel}</strong>.
+          He logged <strong>${totalDays} day${totalDays!==1?'s':''}</strong> this week.
+          Your feedback below will be saved directly to the Google Sheet.
+        </p>
+
+        <label class="field-label">Consistency Assessment</label>
+        <div class="consistency-row">${chips}</div>
+
+        <label class="field-label">Comments &amp; Instructions for Next Week</label>
+        <textarea id="weekReviewComment" class="wmp-textarea"
+          placeholder="Write your overall feedback, what Basit did well, what needs improvement, and instructions for the coming week…">${escapeHtml(curComment)}</textarea>
+
+        <div class="wmp-action-row">
+          <button class="btn btn-primary" onclick="saveWeeklyReview()">Save Weekly Review</button>
+          ${statusHtml}
+        </div>
+      </div>
+    </div>`;
+
+  return `
+    <div class="week-nav">
+      <button class="week-nav-btn" onclick="changeWeek(-1)">← Prev</button>
+      <span class="week-nav-label">${isCurrent ? 'This Week' : weekLabel}</span>
+      <button class="week-nav-btn" onclick="changeWeek(1)" ${isCurrent ? 'disabled' : ''}>Next →</button>
+    </div>
+
+    <div class="week-summary-hero">
+      <div class="wsh-label">Weekly Summary</div>
+      <div class="wsh-title">${weekLabel}</div>
+      <div class="week-stats">
+        <div class="week-stat-box"><div class="wsb-num">${totalDays}</div><div class="wsb-lbl">Days logged</div></div>
+        <div class="week-stat-box"><div class="wsb-num">${reviewedDays}</div><div class="wsb-lbl">Daily reviewed</div></div>
+        <div class="week-stat-box"><div class="wsb-num">${7 - totalDays}</div><div class="wsb-lbl">Missed</div></div>
+      </div>
+    </div>
+
+    <div class="week-grid">${gridCells}</div>
+    <div class="week-entries-title">Daily Breakdown</div>
+    ${entriesHtml}
+
+    ${maamPanel}
+  `;
+}
+
+function changeWeek(delta) {
+  state.weekOffset = Math.min(0, state.weekOffset + delta);
+  // Reset temp edit state for the new week view
+  const newStart = getWeekDates(state.weekOffset)[0];
+  const existing = state.weeklyReviews[newStart];
+  state.weekConsistency = existing ? (existing.consistency || '') : '';
+  state.weekSavingStatus = '';
+  render();
+}
+
+function toggleWeekPanel() {
+  state.weekPanelOpen = !state.weekPanelOpen;
+  render();
+}
+
+function setWeekConsistency(val) {
+  state.weekConsistency = state.weekConsistency === val ? '' : val;
+  render();
+}
+
+async function saveWeeklyReview() {
+  const weekStart  = getWeekDates(state.weekOffset)[0];
+  const commentEl  = document.getElementById('weekReviewComment');
+  const comment    = commentEl ? commentEl.value.trim() : '';
+  const consistency = state.weekConsistency;
+
+  if (!comment && !consistency) {
+    if (commentEl) commentEl.focus();
+    return;
+  }
+
+  state.weekSavingStatus = 'saving';
+  render();
+
+  const savedAt = new Date().toISOString();
+  const payload = {
+    action: 'saveWeeklyReview',
+    weekStart,
+    consistency,
+    comment,
+    savedAt
+  };
+
+  const resp = await postAction(payload);
+  if (resp && resp.success !== false) {
+    state.weeklyReviews[weekStart] = { consistency, comment, savedAt };
+    state.weekSavingStatus = 'ok';
+  } else {
+    state.weekSavingStatus = 'err';
+  }
+  render();
+}
+
+/* ===========================================================
+   Tab control
+   =========================================================== */
+function setActiveTabButton(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  setActiveTabButton(tab);
+  render();
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+/* ===========================================================
+   Master render
+   =========================================================== */
+function render() {
+  const view = document.getElementById('view');
+  if (!state.loaded) {
+    view.innerHTML = '<div class="empty-state"><span class="empty-state-icon">⏳</span>Loading the tracker…</div>';
+    return;
+  }
+  if      (state.activeTab === 'today')     view.innerHTML = renderToday();
+  else if (state.activeTab === 'dashboard') view.innerHTML = renderDashboard();
+  else if (state.activeTab === 'subjects')  view.innerHTML = renderSubjects();
+  else if (state.activeTab === 'history')   view.innerHTML = renderHistory();
+  else if (state.activeTab === 'weekly')    view.innerHTML = renderWeekly();
+}
+
+/* ── Splash: minimum 1.4s display so animation plays fully ── */
+const _splashStart = Date.now();
+const _MIN_SPLASH  = 1400;
+let   _splashDone  = false;
+function _doHideSplash() {
+  if (_splashDone) return;
+  _splashDone = true;
+  const s = document.getElementById('splash');
+  if (!s) return;
+  s.classList.add('hide');
+  setTimeout(function() { s.classList.add('gone'); }, 520);
+}
+function dismissSplash() {
+  var elapsed = Date.now() - _splashStart;
+  var wait    = Math.max(0, _MIN_SPLASH - elapsed);
+  setTimeout(_doHideSplash, wait);
+}
+
+loadData();
+</script>
+</body>
+</html>
